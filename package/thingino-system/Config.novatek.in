@@ -1,0 +1,9 @@
+# Novatek's half of BR2_THINGINO_SYSTEM_PACKAGES, mirroring Config.sigmastar.in.
+#
+# novatek-hdal is the vendor video stack: the prebuilt kernel modules matched to
+# the 4.19 kernel by CRC, and the userspace libraries. Like sigmastar-sdk it
+# belongs here and not only under the Raptor HAL: whatever the streamer, the
+# board needs the modules loaded and its devices present.
+config BR2_THINGINO_SYSTEM_PACKAGES_NOVATEK
+	bool
+	select BR2_PACKAGE_NOVATEK_HDAL
