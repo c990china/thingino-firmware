@@ -376,6 +376,10 @@ ifeq ($(SOC_VENDOR),sigmastar)
 # kernel config has no CONFIG_ERASE_SIZE_64K, so the erase block is stated here.
 KERNEL_CONFIG_FILE := $(BR2_EXTERNAL)/board/sigmastar/$(SOC_FAMILY)/kernel/$(KERNEL_VERSION)/$(SOC_FAMILY).generic.config
 JFFS2_ERASE_BLOCK := 65536
+else ifeq ($(SOC_VENDOR),novatek)
+# Novatek boards keep their overlay in UBI on NAND, or on the card: no JFFS2.
+KERNEL_CONFIG_FILE := $(BR2_EXTERNAL)/board/novatek/$(SOC_FAMILY)/kernel/$(KERNEL_VERSION)/$(SOC_FAMILY).generic.config
+JFFS2_ERASE_BLOCK := 65536
 else
 KERNEL_CONFIG_FILE := $(BR2_EXTERNAL)/board/ingenic/$(SOC_ARCH)/kernel/$(KERNEL_VERSION)/$(SOC_FAMILY).generic.config
 # Mainline's spi-nor erases 64 KiB blocks unless the kernel config turns its
